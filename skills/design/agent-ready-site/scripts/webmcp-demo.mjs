@@ -3,7 +3,7 @@
 // registers), loads the live site, lists the tools the page offers, runs two of them, and shows the result on screen.
 // Usage: node ~/.claude/skills/agent-ready-site/scripts/webmcp-demo.mjs [origin] [out-dir]
 import { createRequire } from 'node:module';
-// Playwright from any repo that has it: PLAYWRIGHT_FROM=/path/to/repo (default HomeFleet).
+// Playwright from any repo that has it: PLAYWRIGHT_FROM=/path/to/repo (default: the folder you run it in).
 const require = createRequire((process.env.PLAYWRIGHT_FROM ?? process.cwd()) + "/package.json");
 const { chromium } = require('playwright');
 

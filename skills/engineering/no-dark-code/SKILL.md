@@ -5,7 +5,7 @@ description: |
   to ensure every module, function, and interface is structurally legible, semantically contracted,
   and comprehension-gated. Catches code that runs but nobody can explain — the real dark code.
   Use when writing new code, reviewing changes, auditing files, or before committing.
-  Language-agnostic. Created by Al @ Nomu Labs.
+  Language-agnostic. Created by Al @ 99six.
 ---
 
 # No Dark Code — Context Engineering Skill

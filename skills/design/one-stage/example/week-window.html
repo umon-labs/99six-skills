@@ -1,7 +1,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Week Window Moves</title>
 <style>
-/* Prototype of the no-scroll moves for the Notch in Time window (Al, 15 Dec 2026: "scrolling is not the way").
+/* Prototype of the no-scroll moves for a menu-bar app's window (Al, 15 Dec 2026: "scrolling is not the way").
    Layout: one mac window that fills the page. A top bar of moves, and below it ONE horizontal strip of time
    with three zoom levels (day, week, month). Cards, Book, Export, Settings and How it works open in place
    out of their button. Nothing scrolls. Demo data only, state in memory. Single dark look, like the app. */
@@ -427,7 +427,7 @@ function drawSettings(){const s=S.set,g=$('#setTiles'),o=S.setOpen;
     ['Day start and round-up',`${s.start?clock(s.startAt):'off'} and ${s.round?clock(s.roundAt):'off'}`,`${tog('start','Ask to plan the day')}<div class="row"><span class="lab">at</span><button class="pick" data-step="startAt,-30">−</button><span class="num">${clock(s.startAt)}</span><button class="pick" data-step="startAt,30">+</button></div>${tog('round','Ask to round up the day')}<div class="row"><span class="lab">at</span><button class="pick" data-step="roundAt,-30">−</button><span class="num">${clock(s.roundAt)}</span><button class="pick" data-step="roundAt,30">+</button></div>`],
     ['Notch',`${[s.clear,s.full,s.hide,s.hot].filter(Boolean).length} of 4 on`,`${tog('clear','Keep the notch clear of menus and menu bar icons')}${tog('full','Show the notch over full-screen apps')}${tog('hide','Hide the notch from screen sharing and recordings')}${tog('hot','Open the notch with ⌃⌥T')}`],
     ['Booking',s.book?'on':'off',`${tog('book','I book my hours in a planning tool')}${tog('notify',"Send a notification when it's time to book or check in")}<div class="sum">Off: the Book button leaves the top bar.</div>`],
-    ['Startup',s.login?'starts at login':'starts by hand',`${tog('login','Start Notch in Time when I log in')}`],
+    ['Startup',s.login?'starts at login':'starts by hand',`${tog('login','Start the app when I log in')}`],
     ['Your data','on this Mac',`<div class="sum">Everything stays in a folder on this Mac.</div><div class="row"><span class="pick">Show the folder</span><span class="pick">Back up now</span></div>`]];
   g.style.gridTemplateColumns=[0,1,2].map(c=>o<0?'1fr':c===o%3?'5fr':'1fr').join(' ');
   g.style.gridTemplateRows=[0,1].map(r=>o<0?'1fr':r===Math.floor(o/3)?'4fr':'1fr').join(' ');

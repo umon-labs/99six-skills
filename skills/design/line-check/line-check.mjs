@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // line-check.mjs: fails a headline, hook or slide line that a stranger cannot understand on its own.
-// Why: Al, 18 Dec 2026, on two Umon covers: "You know 6 weeks ahead" (know what?) and "Same work, but each
+// Why: Al, 18 Dec 2026, on two post covers: "You know 6 weeks ahead" (know what?) and "Same work, but each
 //      vacancy words it differently" (what is same work?): "it's unclear, can we build a check for these sentences?"
 // How: every line is read cold by READERS separate model calls that see only the lines (no picture, no post, no brand
 //      context). Each reader lists the questions they MUST ask before they know what the line claims. A line fails
@@ -10,7 +10,7 @@
 //        line, starting with "> "; the two are then judged together (Al approved "WTF is an ATS?" + its answer).
 // Length: Al, 18 Dec 2026, on the first clear-but-long rewrites: "slab of text, no one reads". With --max-words N a line
 //         longer than N words fails too (covers: 9). Clear AND short; the picture may carry context via the "> " row.
-// Run:  node line-check.mjs lines.txt [--known "Umon,99six"] [--max-words 9] [--json out.json]     exit 1 = a line fails
+// Run:  node line-check.mjs lines.txt [--known "YourBrand"] [--max-words 9] [--json out.json]     exit 1 = a line fails
 import { readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 
@@ -74,7 +74,7 @@ export function check(lines, known = "") {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const [file, ...rest] = process.argv.slice(2);
-  if (!file) { console.error("usage: node line-check.mjs lines.txt [--known \"Umon,99six\"] [--json out.json]"); process.exit(2); }
+  if (!file) { console.error("usage: node line-check.mjs lines.txt [--known \"YourBrand\"] [--json out.json]"); process.exit(2); }
   const arg = (k) => (rest.includes(k) ? rest[rest.indexOf(k) + 1] : "");
   const results = check(parse(readFileSync(file, "utf8")), arg("--known"));
   const max = Number(arg("--max-words")) || 0;

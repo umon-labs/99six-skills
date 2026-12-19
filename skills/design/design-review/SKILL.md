@@ -39,7 +39,7 @@ whose corners were cut by the bar around them (DR1), two texts at 35 % and 55 % 
 ## Run it
 
 ```bash
-PLAYWRIGHT_FROM=~/git/99six/tools/capture/package.json \
+PLAYWRIGHT_FROM=/path/to/package.json \
   node ~/.claude/skills/design-review/scripts/design-check.mjs <url> [--phone] [--json] [--only DR7,DR26]
 ```
 
@@ -53,7 +53,7 @@ PLAYWRIGHT_FROM=~/git/99six/tools/capture/package.json \
 ## Prove it
 
 ```bash
-PLAYWRIGHT_FROM=~/git/99six/tools/capture/package.json node ~/.claude/skills/design-review/scripts/prove.mjs [DR7 ...]
+PLAYWRIGHT_FROM=/path/to/package.json node ~/.claude/skills/design-review/scripts/prove.mjs [DR7 ...]
 ```
 
 `proofs/` holds two small pages per point: `<id>-bad.html` breaks the rule, `<id>-good.html` keeps it. prove.mjs
@@ -66,7 +66,7 @@ any wrong verdict. Run it after any change to the script. A page with `<!-- phon
 |---|---|---|---|
 | DR1 | Concentric radius | a rounded box inside a rounded box looks made when inner radius = outer radius minus the gap; equal radii look stacked and cheap | for each box tucked into its parent's corner (same distance from both edges): visible inner radius within ±35 % (min 4px) of outer minus gap |
 | DR2 | Alpha borders | opaque grey borders fight coloured and photo backgrounds; white or black at 10–35 % opacity takes the colour of what's behind | flags opaque borders with no colour (OKLCH chroma < 0.03); accent-coloured borders pass |
-| DR3 | OKLCH palettes | options that sit side by side as equals must be equally bright, or one shouts and gets picked (Fastr's sign-up, 17 Nov) | groups of 3+ coloured fills in one row: OKLCH lightness spread ≤ 0.15 |
+| DR3 | OKLCH palettes | options that sit side by side as equals must be equally bright, or one shouts and gets picked (one app's sign-up, 17 Nov) | groups of 3+ coloured fills in one row: OKLCH lightness spread ≤ 0.15 |
 | DR4 | OKLCH gradients | sRGB gradients between far hues go grey in the middle; `linear-gradient(in oklch, …)` doesn't | flags gradients with two coloured stops > 60° apart and no `in oklch`/`in oklab` |
 | DR5 | Matched icon weight | icons drawn with different stroke weights look collected from different sets | line icons' drawn stroke width (scaled to their size; a `non-scaling-stroke` is read as drawn): at most 2 distinct values |
 | DR6 | Masked edges | a row that scrolls sideways should fade out at the cut (`mask-image`), not stop hard | flags horizontally scrolling containers without a gradient mask on them or their parent |
@@ -205,7 +205,7 @@ Chrome reports every corner as `superellipse(n)` (1 is the plain round corner, 2
 
 What no test sees: motion done by JS writing styles every frame (GSAP, rAF) for DR32, DR46, DR53 and DR54;
 icons drawn on canvas; whether the page is beautiful rather than just consistent; the contrast of text over a
-picture, video or gradient (DR80 judged 93 of 175 texts on Fastr's page at desktop size, 116 of 170 at phone size).
+picture, video or gradient (DR80 judged 93 of 175 texts on one app's page at desktop size, 116 of 170 at phone size).
 
 ## Grows out, shrinks back (Al, 20 Nov)
 

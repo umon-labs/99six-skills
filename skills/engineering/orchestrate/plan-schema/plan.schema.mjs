@@ -183,7 +183,7 @@ export const PlanSchema = z
     impacts: z.array(z.string()).default([]), // other yaml/*.yaml this build affects
     blocked: z.array(z.any()).default([]),
 
-    // Context (optional core) — BLESSED from the resume-editor.yaml precedent so top-level
+    // Context (optional core) — BLESSED from the checkout-flow.yaml precedent so top-level
     // reusable/missing are conformant, not drift.
     reusable: z.array(z.string()).optional(),
     missing: z.array(z.string()).optional(),
@@ -277,7 +277,7 @@ export const PlanSchema = z
 // the last phase closed — is stale BOOKKEEPING, not a malformed plan. The conductor can execute
 // such a plan perfectly well, and the conductor is precisely who should FIX it. Folding these
 // rules into PlanSchema would therefore halt every live session whose plan had drifted (measured
-// 2026-07-30: 12 of 31 umon plans), which is a worse failure than the drift.
+// 2026-07-30: 12 of 31 plans), which is a worse failure than the drift.
 //
 // So: Layer 1 answers "is this a well-formed plan?" and stays a hard error. Layer 2 answers "does
 // it agree with itself?" and is advisory — the CLI reports it with a distinct exit code (3), and

@@ -5,7 +5,7 @@ description: |
   Observe → Analyze → Design → Implement → Validate. Enforces falsifiable hypotheses,
   causality chain mapping, and a meta-debugging checklist before marking any fix complete.
   Prevents the "fix the symptom, miss the cause" pattern. Use when encountering any bug,
-  test failure, or unexpected behavior. Created by Al @ Umon Devgrounds.
+  test failure, or unexpected behavior. Created by Al @ 99six.
 ---
 
 # One-Shot Debugger — Fix It Right The First Time

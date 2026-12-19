@@ -199,7 +199,7 @@ describe('document kind', () => {
 describe('active_work — the occupancy claim', () => {
   const claim = (over = {}) => ({
     task: 'P1.T2',
-    agent: 'umon-deck-conductor',
+    agent: 'deck-conductor',
     session: '98af05',
     claimed_at: '2026-08-22T15:47:00Z',
     surface: ['backend/routes/dashboard.js', 'frontend/components/team/deck/'],

@@ -14,7 +14,7 @@ this directory is the **enforcement layer (Zod)** over that data. Skills may des
 `not_started` over finished tasks, a header still `in_progress` after the last phase closed — is
 stale **bookkeeping**, not a malformed plan: a conductor can execute such a plan fine, and it is the
 right actor to fix it. Folding those rules into Layer 1 would halt every live session whose plan had
-drifted (measured 2026-07-30: **12 of 31** umon plans), which is worse than the drift. So Layer 1 is
+drifted (measured 2026-07-30: **12 of 31** plans), which is worse than the drift. So Layer 1 is
 unchanged and Layer 2 is advisory — `--strict` promotes it for a cleanup pass or a pre-commit hook.
 
 ## Files
@@ -51,7 +51,7 @@ Read that as the design rule: a value invented in three plans is a missing enum,
 
 - **`next: none`** — a finished build had NO legal way to say "nothing next" (`next` demanded a real
   task id, always). Five inventions were found across 31 plans: `""` with the meaning in a trailing
-  comment (6 plans), `none`, `DONE`, and two full prose sentences. `resume-editor` even documented
+  comment (6 plans), `none`, `DONE`, and two full prose sentences. `checkout-flow` even documented
   the workaround in place: *"Schema requires a task id, so this points at the LAST completed task."*
 - **`descoped`** (phase + task status) — a TERMINAL "deliberately not doing this, decision recorded",
   distinct from `blocked` (waiting) and `not_started` (pending). Two plans carried the note

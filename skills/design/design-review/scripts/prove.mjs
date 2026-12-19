@@ -8,7 +8,7 @@
  *   proofs/<id>-bad-2.html, <id>-good-2.html ... further pages for a point with more than one way to break or keep it
  * A page holding the comment <!-- phone --> runs at phone size. Exits 1 when any page gets the wrong verdict.
  *
- * Usage: PLAYWRIGHT_FROM=~/git/99six/tools/capture/package.json node prove.mjs [DR7 DR26 ...]
+ * Usage: PLAYWRIGHT_FROM=/path/to/package.json node prove.mjs [DR7 DR26 ...]
  * Adding a point: write both pages first, see the bad one FAIL, then build the test until the good one PASSes.
  */
 import http from 'node:http';

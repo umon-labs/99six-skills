@@ -11,7 +11,7 @@
  *   --phone  checks at 402 x 874 (an iPhone) instead of 1440 x 900.
  *   --json   prints the full result as JSON (for a report or another script).
  *   --only   prints just these points and skips the slow interaction tests for the others.
- * Example: PLAYWRIGHT_FROM=~/git/99six/tools/capture/package.json node design-check.mjs http://127.0.0.1:8890/site/ --phone
+ * Example: PLAYWRIGHT_FROM=/path/to/package.json node design-check.mjs http://127.0.0.1:8890/site/ --phone
  * Also a module: prove.mjs imports check() and runs it on proofs/<id>-bad.html and <id>-good.html.
  *
  * Where the tests live: PAGE (static, one look at the loaded page), ANIM (the animation log after one scroll
@@ -449,7 +449,7 @@ const PAGE = () => {
     if (tc.length > 6) f.push(`${tc.length} text colours`); if (fc.length > 10) f.push(`${fc.length} fill colours`);
     return { verdict: f.length ? 'FAIL' : 'PASS', found: f }; });
 
-  // DR58 glows not cut off (Al, 17 Nov: "glows are cut off" on Fastr's medals). A box-shadow reaches past its box,
+  // DR58 glows not cut off (Al, 17 Nov: "glows are cut off" on one app's medals). A box-shadow reaches past its box,
   // but a parent that clips (overflow other than visible, mask-image, clip-path) cuts it with a straight edge. For
   // each element fully inside a clipping parent, its visible glow (spread + half the blur + offset; the outer half of
   // a blur is near-transparent) must fit inside that parent with 4px to spare. What the test cannot see: filter
@@ -641,7 +641,7 @@ const PAGE = () => {
   // DR81 balanced headline wrap: a headline on 2+ lines breaks into lines of about one length (text-wrap: balance
   // does it). Fails when its shortest line is under 40 % of its longest. A headline with its own <br> or block
   // parts is the writer's break and passes. Lines are measured from the words only: a dot or icon set after the
-  // headline is not a line (Fastr's "Tap the runners" + a 5px dot read as two lines, 18 Nov). DR30 catches the
+  // headline is not a line (one app's "Tap the runners" + a 5px dot read as two lines, 18 Nov). DR30 catches the
   // one-word last line.
   T('DR81', () => { const f = [];
     for (const h of heads) { if (h.querySelector('br') || [...h.children].some(k => !/^inline/.test(getComputedStyle(k).display))) continue;
@@ -1001,7 +1001,7 @@ export async function check(browser, url, { phone = false, only = null } = {}) {
     // Scroll top to bottom once so scroll-triggered entrances run, then read the animation log.
     await page.evaluate(async () => { const raf = () => new Promise(r => setTimeout(r, 120)); for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 0.7) { scrollTo(0, y); await raf(); } await new Promise(r => setTimeout(r, 700)); scrollTo(0, 0); await raf(); });
     Object.assign(res, await page.evaluate(ANIM));
-    // DR58 again after the scroll: many glows only switch on when their section scrolls in (Fastr's medals get theirs
+    // DR58 again after the scroll: many glows only switch on when their section scrolls in (one app's medals get theirs
     // from a reveal class, and the first read passed while the glow was off). The worse of the two reads counts.
     // DR80 too: text in a section that fades in on scroll can't be judged before it has (the first read skips it).
     if (want('DR58') || want('DR80')) try { await page.waitForTimeout(1200); const again = await page.evaluate(PAGE);
@@ -1275,7 +1275,7 @@ export async function check(browser, url, { phone = false, only = null } = {}) {
           const em = fm.querySelector('input[type=email]'); if (em) { em.value = 'not-an-email'; return true; } const req = fm.querySelector('input[required]:not([type=hidden]):not([type=checkbox])'); if (req) { req.value = ''; return true; } return false; });
         const btn = await form.$('[type=submit], button:not([type=button])'); if (!ok || !btn) { notes.push(`form ${fi + 1}: ${!ok ? 'nothing to make wrong (or a GET form without validation)' : 'no send button'}, skipped`); continue; }
         // Click and watch in one step inside the page: a Playwright click first scrolls the button into view, and on a
-        // smooth-scrolling page it landed after a 600 ms watch that had started before it (getfastr.app read 0px).
+        // smooth-scrolling page it landed after a 600 ms watch that had started before it (one live site read 0px).
         // Fields come first in the watch list: a big form's first 60 boxes missed the email field.
         const moved = await btn.evaluate(b => new Promise(res => { const fm = b.form || b.closest('form'); b.scrollIntoView({ block: 'center', behavior: 'instant' });
           const els = [...new Set([fm, ...fm.querySelectorAll('input, select, textarea, fieldset, label, [class*=chip], [class*=field]'), ...fm.children])].slice(0, 150);

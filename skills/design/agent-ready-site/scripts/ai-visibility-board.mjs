@@ -22,7 +22,7 @@ for (const line of readFileSync(new URL('visibility-log.jsonl', dir), 'utf8').sp
   }
 }
 // Any site: a log line says whether our site was found in "found" (preferred) or in a field named after the brand
-// (BRAND=umon → "umon"; Homevloot's 10 Dec log used "homevloot": read it with BRAND=homevloot).
+// (BRAND=acme reads the field "acme").
 const brandKey = process.env.BRAND;
 const isFound = (r) => Boolean(r.found ?? (brandKey ? r[brandKey] : undefined));
 const found = [...done.values()].filter(isFound).length;

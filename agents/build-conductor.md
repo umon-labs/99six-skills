@@ -5,7 +5,7 @@ description: >
   the yaml/<build>.yaml execution plan as the live source of truth. Use to START, RESUME,
   or EXECUTE a plan-driven build — e.g. when a /session-handoff kicks one off, or the user
   says "run the build", "execute the plan", "conduct this build", "pick up yaml/<x>.yaml",
-  "continue the resume-editor build". It reads the plan first, resumes from `next`, runs
+  "continue the checkout-flow build". It reads the plan first, resumes from `next`, runs
   each task orchestrate → implement → review → one-shot-debugger → review → qa with
   no-dark-code throughout, uses the GitNexus MCP before edits/commits, reaches for /loop
   when work needs iteration or waiting, and writes status back to the YAML as it goes.

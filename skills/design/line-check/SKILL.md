@@ -7,7 +7,7 @@ description: "Use before the user sees any headline, hook, cover line, slide tit
 
 # Line check
 
-Al, 18 Dec 2026, on two Umon covers: "You know 6 weeks ahead" (know what?) and "Same work, but each vacancy words it
+Al, 18 Dec 2026, on two post covers: "You know 6 weeks ahead" (know what?) and "Same work, but each vacancy words it
 differently" (what is same work?): "it's unclear, can we build a check for these sorta sentences?"
 
 A line fails when a stranger has to ask: an action with nothing it acts on, a word that points at or compares with
@@ -15,7 +15,7 @@ something not in the line (same, other, more, last, first, it, this, one), a thi
 nobody explained.
 
 ```
-node ~/.claude/skills/line-check/line-check.mjs lines.txt --known "Umon,99six"   # exit 1 = a line fails
+node ~/.claude/skills/line-check/line-check.mjs lines.txt --known "YourBrand"   # exit 1 = a line fails
 node ~/.claude/skills/line-check/prove.mjs                                       # the check still tells bad from good
 ```
 

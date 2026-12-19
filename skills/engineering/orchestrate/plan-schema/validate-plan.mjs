@@ -12,7 +12,7 @@
 //      left open over finished tasks, a done build still pointing at a task, a `done` task naming
 //      a skill it left no trace of). This is stale bookkeeping, NOT a broken plan: a conductor can
 //      execute it and is the right actor to fix it. Exiting 1 here would halt every live session
-//      whose plan had drifted (measured 2026-07-30: 12 of 31 umon plans), which is worse than the
+//      whose plan had drifted (measured 2026-07-30: 12 of 31 plans), which is worse than the
 //      drift. The same measurement decided the EVIDENCE rule's layer: on 2026-08-26 the 13 plans
 //      in yaml/ held 250 tasks, 32 of them `done`, and ZERO carried a skill trace.
 //   2  usage / missing deps

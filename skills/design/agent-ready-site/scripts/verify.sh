@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Checks a live site against every agent-ready item of the agent-ready-site skill, plus its health and the
 # Cloudflare scanner's own verdict. Read-only: it only sends GET/DNS queries and one scan request.
-#   bash verify.sh https://homevloot.app [--no-scan] [--no-health]
+#   bash verify.sh https://example.com [--no-scan] [--no-health]
 # No pipefail: `curl | grep -q` closes the pipe early by design and would read as a failure.
 set -u
 O="${1:?usage: verify.sh https://site [--no-scan] [--no-health]}"; O="${O%/}"
