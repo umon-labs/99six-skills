@@ -1,6 +1,6 @@
 {
   "name": "99six-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The skills and agents 99six builds software with, for Claude Code, Codex and other coding agents. Pick them from a menu.",
   "keywords": ["claude-code", "codex", "agent-skills", "skills", "subagents", "99six"],
   "homepage": "https://99six.dev",

@@ -9,7 +9,7 @@
     {
       "name": "99six-skills",
       "source": "./",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "The skills and agents 99six builds software with: honest answers, root-cause debugging, code nobody has to guess at, design that gets measured, and handoffs between sessions.",
       "category": "engineering",
       "keywords": [

@@ -33,8 +33,8 @@ test('a skill lands as a folder, an agent as one file, for Claude Code', () => {
 
 test('a skill with scripts arrives whole', () => {
   const [claude] = targets(home(), '/nowhere', {});
-  install([item('skill:hookem')], [claude]);
-  assert.ok(existsSync(path.join(claude.skills, 'hookem/hooks/hookem.mjs')));
+  install([item('skill:design-review')], [claude]);
+  assert.ok(existsSync(path.join(claude.skills, 'design-review/scripts/design-check.mjs')));
 });
 
 test('agents are skipped where the tool has none', () => {

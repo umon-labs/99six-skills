@@ -4,7 +4,7 @@
 
 # 99six skills
 
-Coding agents guess, patch the symptom and call it done. At [99six](https://99six.dev) we wrote a rule down every time ours did that. These are those rules: 31 skills and 5 agents we use every day to build and run software.
+Coding agents guess, patch the symptom and call it done. At [99six](https://99six.dev) we wrote a rule down every time ours did that. These are those rules: 20 skills and 5 agents we use every day to build and run software.
 
 ```bash
 npx 99six-skills
@@ -80,19 +80,11 @@ Five skills cover most days:
 |---|---|
 | [`one-shot-debugger`](./skills/engineering/one-shot-debugger/SKILL.md) | Observe, analyze, design, implement, validate. A fix needs a hypothesis that could have been proven wrong. |
 | [`no-dark-code`](./skills/engineering/no-dark-code/SKILL.md) | Finds code that runs but that nobody can explain, in ten patterns. |
-| [`subtraction-test`](./skills/engineering/subtraction-test/SKILL.md) | Proves code is useless by removing it and measuring what gets worse. |
-| [`implement`](./skills/engineering/implement/SKILL.md) | Builds a change with edge-case tests, a security pass and screenshots of the flows that matter. |
 | [`orchestrate`](./skills/engineering/orchestrate/SKILL.md) ⚙ | One coordinator, several worker agents, and a reviewer that re-runs every claim. Comes with a schema for the build plan. |
-| [`scout`](./skills/engineering/scout/SKILL.md) | Before a build: what the system does today, what must stay, what is unknown. |
 | [`yamler`](./skills/engineering/yamler/SKILL.md) | Writes the build plan as a YAML file that passes the schema, then stops for your review. |
 | [`build-overnight`](./skills/engineering/build-overnight/SKILL.md) | Starts a planned, multi-phase build that runs while you are away. |
-| [`hookem`](./skills/engineering/hookem/SKILL.md) ⚙ | Keeps several Claude Code sessions going across a usage limit, and resumes them when it resets. |
-| [`completion-gate`](./skills/engineering/completion-gate/SKILL.md) | The checklist a change passes before the agent may call it done. |
-| [`structured-logging`](./skills/engineering/structured-logging/SKILL.md) | One log line at every database write, outside call, file operation and caught error. |
-| [`documentation-standard`](./skills/engineering/documentation-standard/SKILL.md) | What a file header, a public function and a "why" comment must say. |
-| [`project-claude-md`](./skills/engineering/project-claude-md/SKILL.md) | How to write a repo's own CLAUDE.md, and what belongs in it. |
 
-## Design
+## Design and voice
 
 | Skill | What it does |
 |---|---|
@@ -100,16 +92,8 @@ Five skills cover most days:
 | [`design-review`](./skills/design/design-review/SKILL.md) ⚙ | Measures a live page on 101 points (radius, contrast, type, spacing, hover and press, loading states). Every point has a broken and a good proof page. |
 | [`one-stage`](./skills/design/one-stage/SKILL.md) ⚙ | App screens you never scroll: things open where they are, and a check fails when anything scrolls or is cut off. |
 | [`line-check`](./skills/design/line-check/SKILL.md) ⚙ | Readers who see only your headline list the questions it leaves open. A line that needs its context fails. |
-| [`spacing-audit`](./skills/design/spacing-audit/SKILL.md) | Finds padding, margin and gap values that are off the 4/8 scale. |
-| [`pixel-parity`](./skills/design/pixel-parity/SKILL.md) | Builds a screen from a design and checks it matches, without breaking what already worked. |
 | [`agent-ready-site`](./skills/design/agent-ready-site/SKILL.md) ⚙ | Makes a website readable for ChatGPT, Claude and browser agents, and passes Cloudflare's agent-ready scan. |
-
-## Words
-
-| Skill | What it does |
-|---|---|
-| [`gift-and-ungift`](./skills/words/gift-and-ungift/SKILL.md) | For the moment a reader must decide: let them picture the result as theirs, then hand the choice back. |
-| [`voice-direction`](./skills/words/voice-direction/SKILL.md) | Directing an ElevenLabs voice-over: model, settings, writing for speech, picking takes. Put your own voice id in. |
+| [`voice-direction`](./skills/design/voice-direction/SKILL.md) | Directing an ElevenLabs voice-over: model, settings, writing for speech, picking takes. Put your own voice id in. |
 
 ## Agents
 
@@ -135,7 +119,7 @@ Subagents for Claude Code. Each one runs a whole job in its own context and repo
 
 The skills come straight from our own setup, so they talk about "Al". Al runs 99six. Each skill tells your agent to read "Al" as "the person you are working for".
 
-A few skills name skills from other packs (`verification-before-completion`, `systematic-debugging` and `writing-plans` are in [obra/superpowers](https://github.com/obra/superpowers)). They work without them.
+A few skills name skills that are not in this pack: some of our own that we left out (`implement`, `scout`, `completion-gate`), and some from other packs (`verification-before-completion`, `systematic-debugging` and `writing-plans` are in [obra/superpowers](https://github.com/obra/superpowers)). They work without them.
 
 ## Make them yours
 

@@ -1,6 +1,6 @@
 {
   "name": "99six-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The skills and agents 99six builds software with: honest answers, root-cause debugging, code nobody has to guess at, design that gets measured, and handoffs between sessions.",
   "author": {
     "name": "99six",
@@ -30,25 +30,14 @@
     "./skills/thinking/stage-for-me",
     "./skills/engineering/one-shot-debugger",
     "./skills/engineering/no-dark-code",
-    "./skills/engineering/subtraction-test",
-    "./skills/engineering/implement",
     "./skills/engineering/orchestrate",
-    "./skills/engineering/scout",
     "./skills/engineering/yamler",
     "./skills/engineering/build-overnight",
-    "./skills/engineering/hookem",
-    "./skills/engineering/completion-gate",
-    "./skills/engineering/structured-logging",
-    "./skills/engineering/documentation-standard",
-    "./skills/engineering/project-claude-md",
     "./skills/design/design-craft",
     "./skills/design/design-review",
     "./skills/design/one-stage",
     "./skills/design/line-check",
-    "./skills/design/spacing-audit",
-    "./skills/design/pixel-parity",
     "./skills/design/agent-ready-site",
-    "./skills/words/gift-and-ungift",
-    "./skills/words/voice-direction"
+    "./skills/design/voice-direction"
   ]
 }
