@@ -8,7 +8,7 @@ import { loadCatalog, targets } from '../lib/install.mjs';
 import { initialState, render, step, strip } from '../lib/tui.mjs';
 
 const catalog = loadCatalog();
-const fakeTargets = targets('/home/someone', '/home/someone/project').map((t) => ({ ...t, shown: t.skills, found: true, preselect: t.id === 'claude' }));
+const fakeTargets = targets('/home/someone', '/home/someone/project', {}).map((t) => ({ ...t, shown: t.skills, found: true, tools: t.id === 'shared' ? ['Codex', 'Cursor', 'Gemini CLI', 'GitHub Copilot', 'OpenCode', 'Windsurf'] : undefined, preselect: t.id === 'claude' }));
 const fresh = () => initialState(catalog, fakeTargets);
 const press = (state, ...keys) => keys.reduce(step, state);
 

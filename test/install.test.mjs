@@ -22,7 +22,7 @@ test('every item in the catalogue exists in the pack', () => {
 });
 
 test('a skill lands as a folder, an agent as one file, for Claude Code', () => {
-  const [claude] = targets(home(), '/nowhere');
+  const [claude] = targets(home(), '/nowhere', {});
   const results = install([item('skill:gqnr'), item('agent:one-shot-debugger'), item('skill:one-shot-debugger')], [claude]);
   assert.deepEqual(results.map((r) => r.status), ['installed', 'installed', 'installed']);
   assert.ok(existsSync(path.join(claude.skills, 'gqnr/SKILL.md')));
@@ -32,20 +32,20 @@ test('a skill lands as a folder, an agent as one file, for Claude Code', () => {
 });
 
 test('a skill with scripts arrives whole', () => {
-  const [claude] = targets(home(), '/nowhere');
+  const [claude] = targets(home(), '/nowhere', {});
   install([item('skill:hookem')], [claude]);
   assert.ok(existsSync(path.join(claude.skills, 'hookem/hooks/hookem.mjs')));
 });
 
 test('agents are skipped where the tool has none', () => {
-  const codex = targets(home(), '/nowhere').find((t) => t.id === 'codex');
+  const codex = targets(home(), '/nowhere', {}).find((t) => t.id === 'shared');
   const [result] = install([item('agent:build-planner')], [codex]);
   assert.equal(result.status, 'skipped');
-  assert.ok(!existsSync(path.join(path.dirname(codex.skills), 'agents')));
+  assert.ok(!existsSync(codex.skills), 'nothing is written for an agent there');
 });
 
 test('what is already there is kept unless replace is on, and then it is backed up first', () => {
-  const [claude] = targets(home(), '/nowhere');
+  const [claude] = targets(home(), '/nowhere', {});
   const mine = path.join(claude.skills, 'gqnr');
   mkdirSync(mine, { recursive: true });
   writeFileSync(path.join(mine, 'SKILL.md'), 'my own version');
@@ -65,11 +65,21 @@ test('the command: --list names everything, --skill installs into --home, an unk
   for (const it of catalog.items) assert.ok(list.includes(it.name), `--list misses ${it.name}`);
 
   const dir = home();
-  const out = execFileSync('node', [bin, '--skill', 'gqnr,SirDesignsalot', '--to', 'claude', '--to', 'codex', '--home', dir], { encoding: 'utf8' });
-  assert.match(out, /3 installed, 0 already there, 0 failed/);
+  const env = { ...process.env, HERMES_HOME: '', CLAUDE_CONFIG_DIR: '' };
+  const out = execFileSync('node', [bin, '--skill', 'gqnr,SirDesignsalot', '--to', 'claude', '--to', 'codex', '--to', 'hermes', '--home', dir], { encoding: 'utf8', env });
+  assert.match(out, /4 installed, 0 already there, 0 failed/);
   assert.deepEqual(readdirSync(path.join(dir, '.claude/skills')), ['gqnr']);
   assert.deepEqual(readdirSync(path.join(dir, '.claude/agents')), ['SirDesignsalot.md']);
-  assert.deepEqual(readdirSync(path.join(dir, '.codex/skills')), ['gqnr']);
+  assert.deepEqual(readdirSync(path.join(dir, '.agents/skills')), ['gqnr'], '"codex" means the shared folder Codex reads');
+  assert.deepEqual(readdirSync(path.join(dir, '.hermes/skills')), ['gqnr']);
+
+  // No --to: every tool found on the machine. Here that is Hermes and Cursor (shared), and not Claude Code.
+  const two = home();
+  mkdirSync(path.join(two, '.hermes')); mkdirSync(path.join(two, '.cursor'));
+  execFileSync('node', [bin, '--skill', 'brainrot', '--home', two], { encoding: 'utf8', env });
+  assert.ok(existsSync(path.join(two, '.hermes/skills/brainrot/SKILL.md')));
+  assert.ok(existsSync(path.join(two, '.agents/skills/brainrot/SKILL.md')));
+  assert.ok(!existsSync(path.join(two, '.claude')), 'Claude Code is not on this machine, so nothing is made for it');
 
   // Both exit 1 and say why on the screen.
   assert.throws(() => execFileSync('node', [bin, '--skill', 'nope', '--home', dir], { encoding: 'utf8', stdio: 'pipe' }), (e) => e.status === 1 && /Not in the pack: nope/.test(e.stdout));

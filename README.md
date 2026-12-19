@@ -10,7 +10,7 @@ Coding agents guess, patch the symptom and call it done. At [99six](https://99si
 npx 99six-skills
 ```
 
-A menu opens. Pick with space, press enter, choose your tool. It works with Claude Code, Codex, Cursor, OpenCode and others.
+A menu opens. Pick with space and press enter. The tools found on your machine are already ticked: Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf, Hermes, OpenClaw and others.
 
 <p><img alt="The 99six skills menu in a terminal: groups as tabs, a list to pick from, then a choice of tool" src="./assets/menu.png" width="100%"></p>
 
@@ -20,11 +20,20 @@ Without the menu:
 
 ```bash
 npx 99six-skills --list                       # everything in the pack
-npx 99six-skills --all                        # install everything into Claude Code
+npx 99six-skills --all                        # everything, for every tool found on this machine
 npx 99six-skills --skill gqnr --to codex      # one skill, for Codex
 ```
 
-`--to` takes `claude`, `codex`, `shared` (Cursor, OpenCode and others) or `project` (this folder only). If you already have a skill with the same name it is left alone. Add `--force` to replace it: your old one is moved to a `.99six-backup` folder first.
+`--to` takes `claude`, `codex`, `cursor`, `gemini`, `copilot`, `opencode`, `windsurf`, `hermes`, `openclaw`, `project` (this folder only) or `all`. Leave it out and it installs for every tool it finds.
+
+| Tool | Where the skills go |
+|---|---|
+| Claude Code | `~/.claude/skills`, agents in `~/.claude/agents` |
+| Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf, Goose, Cline, Roo, Kiro, Amp and most others | `~/.agents/skills`, the folder they share |
+| Hermes | `~/.hermes/skills` |
+| OpenClaw | `~/.openclaw/skills` |
+
+If you already have a skill with the same name it is left alone. Add `--force` to replace it: your old one is moved to a `.99six-backup` folder first.
 
 As a Claude Code plugin, which updates itself:
 

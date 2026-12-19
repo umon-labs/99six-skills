@@ -8,18 +8,19 @@
  *   npx 99six-skills --skill gqnr --skill one-shot-debugger     install by name (an agent's name works too)
  *
  * Options for the no-menu forms:
- *   --to claude|codex|shared|project   where to install; repeat it for more than one (default: claude)
- *   --force                            replace what is already there; the old one moves to .99six-backup first
- *   --home <dir>                       use <dir> as the home folder (for trying it out without touching your setup)
+ *   --to <tool>     claude, codex, cursor, gemini, copilot, opencode, windsurf, hermes, openclaw, project, or
+ *                   all (every tool found on this machine). Repeat it for more than one. Default: all
+ *   --force         replace what is already there; the old one moves to .99six-backup first
+ *   --home <dir>    use <dir> as the home folder (for trying it out without touching your setup)
  *
  * The menu needs a real terminal. Piped or in CI, use --list, --all or --skill.
  * What it writes: only the picked folders under the chosen tool's skills/ and agents/ folders (lib/install.mjs).
  * Exit code: 0 done, 1 something failed or a name was not found, 130 left with q.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
-import { install, isInstalled, loadCatalog, ROOT, targets } from '../lib/install.mjs';
+import { install, isInstalled, loadCatalog, ROOT, TARGET_ALIASES, targets } from '../lib/install.mjs';
 import { initialState, render, step } from '../lib/tui.mjs';
 
 const args = process.argv.slice(2);
@@ -28,7 +29,7 @@ const values = (flag) => args.flatMap((a, i) => (a === flag && args[i + 1] ? arg
 const out = (line = '') => process.stdout.write(`${line}\n`);
 
 if (has('--help') || has('-h')) {
-  out(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(2, 17).map((l) => l.replace(/^ \* ?/, '')).join('\n'));
+  out(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(2, 18).map((l) => l.replace(/^ \* ?/, '')).join('\n'));
   process.exit(0);
 }
 if (has('--version') || has('-v')) { out(JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version); process.exit(0); }
@@ -36,7 +37,9 @@ if (has('--version') || has('-v')) { out(JSON.parse(readFileSync(path.join(ROOT,
 const home = values('--home')[0] ? path.resolve(values('--home')[0]) : homedir();
 const catalog = loadCatalog();
 const shown = (p) => (p.startsWith(homedir()) ? `~${p.slice(homedir().length)}` : p);
-const allTargets = targets(home, process.cwd()).map((t) => ({ ...t, shown: shown(t.skills), found: existsSync(t.probe) }));
+const allTargets = targets(home, process.cwd()).map((t) => ({ ...t, shown: shown(t.skills) }));
+// "All" = every tool found on this machine. On a machine with none of them, the shared folder most tools read.
+const foundTargets = allTargets.some((t) => t.found) ? allTargets.filter((t) => t.found) : allTargets.filter((t) => t.id === 'shared');
 
 if (has('--list')) {
   for (const group of catalog.groups) {
@@ -69,10 +72,11 @@ if (has('--all') || values('--skill').length) {
   const unknown = names.filter((n) => !catalog.items.some((it) => it.name === n));
   if (unknown.length) { out(`Not in the pack: ${unknown.join(', ')}. See: npx 99six-skills --list`); process.exit(1); }
   const items = has('--all') ? catalog.items : catalog.items.filter((it) => names.includes(it.name));
-  const ids = values('--to').length ? values('--to') : ['claude'];
-  const badTo = ids.filter((id) => !allTargets.some((t) => t.id === id));
-  if (badTo.length) { out(`Unknown --to: ${badTo.join(', ')}. Use claude, codex, shared or project.`); process.exit(1); }
-  process.exit(report(install(items, allTargets.filter((t) => ids.includes(t.id)), { replace: has('--force') })));
+  const asked = values('--to').length ? values('--to') : ['all'];
+  const ids = new Set(asked.flatMap((id) => (id === 'all' ? foundTargets.map((t) => t.id) : [TARGET_ALIASES[id] ?? id])));
+  const badTo = [...ids].filter((id) => !allTargets.some((t) => t.id === id));
+  if (badTo.length) { out(`Unknown --to: ${badTo.join(', ')}. See --help for the names.`); process.exit(1); }
+  process.exit(report(install(items, allTargets.filter((t) => ids.has(t.id)), { replace: has('--force') })));
 }
 
 if (!process.stdin.isTTY || !process.stdout.isTTY) {
@@ -80,9 +84,8 @@ if (!process.stdin.isTTY || !process.stdout.isTTY) {
   process.exit(1);
 }
 
-// The menu. Claude Code is ticked when it is on this machine; otherwise the shared folder is.
-const claudeHere = allTargets.find((t) => t.id === 'claude').found;
-const menuTargets = allTargets.map((t) => ({ ...t, preselect: t.id === (claudeHere ? 'claude' : 'shared') }));
+// The menu. Every tool found on this machine starts ticked, so one enter installs for all of them.
+const menuTargets = allTargets.map((t) => ({ ...t, preselect: foundTargets.includes(t) }));
 const firstTarget = menuTargets.find((t) => t.preselect);
 const installedIds = new Set(catalog.items.filter((it) => isInstalled(it, firstTarget)).map((it) => it.id));
 let state = initialState(catalog, menuTargets, installedIds);
