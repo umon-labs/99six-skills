@@ -1,0 +1,51 @@
+{
+  "groups": [
+    { "id": "thinking", "title": "Thinking", "line": "How the agent talks and plans with you" },
+    { "id": "engineering", "title": "Engineering", "line": "Finding causes, building in steps, leaving code people can read" },
+    { "id": "design", "title": "Design", "line": "Design that gets measured before you see it" },
+    { "id": "words", "title": "Words", "line": "Copy and voice" },
+    { "id": "agents", "title": "Agents", "line": "Subagents for Claude Code that run a whole job" }
+  ],
+  "items": [
+    { "name": "gqnr", "group": "thinking", "blurb": "\"Genuine question, not a remark.\" The agent explains and changes nothing until you say go." },
+    { "name": "brainrot", "group": "thinking", "blurb": "Explains the last answer again in plain words, and gives you the name for the thing." },
+    { "name": "evidence-mode", "group": "thinking", "blurb": "Marks every claim RAN (it ran the command) or READ (it read the source), and lists what it did not check." },
+    { "name": "promptelings", "group": "thinking", "blurb": "Turns \"I want this outcome\" into a goal prompt with a test for done." },
+    { "name": "improving-prompts", "group": "thinking", "blurb": "Takes a prompt or agent brief you already have and makes it better before it runs." },
+    { "name": "range-and-refute", "group": "thinking", "blurb": "For problems with many good answers: makes a wide set of options, then tries to knock each one down." },
+    { "name": "session-handoff", "group": "thinking", "blurb": "Ends a long session with a document and a prompt the next session picks up from." },
+    { "name": "handoff-fresh", "group": "thinking", "blurb": "Runs the handoff and puts the kick-off prompt on your clipboard." },
+    { "name": "stage-for-me", "group": "thinking", "blurb": "The agent does a whole account or console setup in your browser. You only type passwords and pay." },
+
+    { "name": "one-shot-debugger", "group": "engineering", "blurb": "Observe, analyze, design, implement, validate. A fix needs a hypothesis that could have been proven wrong." },
+    { "name": "no-dark-code", "group": "engineering", "blurb": "Finds code that runs but that nobody can explain, in ten patterns." },
+    { "name": "subtraction-test", "group": "engineering", "blurb": "Proves code is useless by removing it and measuring what gets worse." },
+    { "name": "implement", "group": "engineering", "blurb": "Builds a change with edge-case tests, a security pass and screenshots of the flows that matter." },
+    { "name": "orchestrate", "group": "engineering", "blurb": "One coordinator, several worker agents, and a reviewer that re-runs every claim. Comes with a schema for the build plan.", "needs": "Run npm install once in its plan-schema folder." },
+    { "name": "scout", "group": "engineering", "blurb": "Before a build: what the system does today, what must stay, what is unknown." },
+    { "name": "yamler", "group": "engineering", "blurb": "Writes the build plan as a YAML file that passes the schema, then stops for your review." },
+    { "name": "build-overnight", "group": "engineering", "blurb": "Starts a planned, multi-phase build that runs while you are away." },
+    { "name": "hookem", "group": "engineering", "blurb": "Keeps several Claude Code sessions going across a usage limit, and resumes them when it resets.", "needs": "Claude Code. Its installer adds four hooks to settings.json." },
+    { "name": "completion-gate", "group": "engineering", "blurb": "The checklist a change passes before the agent may call it done." },
+    { "name": "structured-logging", "group": "engineering", "blurb": "One log line at every database write, outside call, file operation and caught error." },
+    { "name": "documentation-standard", "group": "engineering", "blurb": "What a file header, a public function and a \"why\" comment must say." },
+    { "name": "project-claude-md", "group": "engineering", "blurb": "How to write a repo's own CLAUDE.md, and what belongs in it." },
+
+    { "name": "design-craft", "group": "design", "blurb": "The order for design work: several painted variants first, you pick, then the build, shown side by side with the painting." },
+    { "name": "design-review", "group": "design", "blurb": "Measures a live page on 101 points: radius, contrast, type, spacing, hover and press, loading states. Every point has a broken and a good proof page.", "needs": "Playwright, from your project or PLAYWRIGHT_FROM." },
+    { "name": "one-stage", "group": "design", "blurb": "App screens you never scroll: things open where they are, and a check fails when anything scrolls or is cut off.", "needs": "Playwright for the example check." },
+    { "name": "line-check", "group": "design", "blurb": "Readers who see only your headline list the questions it leaves open. A line that needs its context fails.", "needs": "The claude command." },
+    { "name": "spacing-audit", "group": "design", "blurb": "Finds padding, margin and gap values that are off the 4/8 scale." },
+    { "name": "pixel-parity", "group": "design", "blurb": "Builds a screen from a design and checks it matches, without breaking what already worked." },
+    { "name": "agent-ready-site", "group": "design", "blurb": "Makes a website readable for ChatGPT, Claude and browser agents, and passes Cloudflare's agent-ready scan.", "needs": "Playwright for the browser demo." },
+
+    { "name": "gift-and-ungift", "group": "words", "blurb": "For the moment a reader must decide: let them picture the result as theirs, then hand the choice back." },
+    { "name": "voice-direction", "group": "words", "blurb": "Directing an ElevenLabs voice-over: model, settings, writing for speech, picking takes.", "needs": "Your own ElevenLabs voice id." },
+
+    { "name": "SirDesignsalot", "group": "agents", "kind": "agent", "blurb": "The design agent. Runs the design skills in order and hands back clickable prototypes with a check that can fail." },
+    { "name": "one-shot-debugger", "group": "agents", "kind": "agent", "blurb": "Takes a bug and works the five debugging steps in its own context, so your session stays clean." },
+    { "name": "dark-code-auditor", "group": "agents", "kind": "agent", "blurb": "Audits a whole repo, or your uncommitted changes, for code nobody can explain." },
+    { "name": "build-conductor", "group": "agents", "kind": "agent", "blurb": "Drives a YAML build plan phase by phase: implement, review, debug, QA, and writes the status back to the plan." },
+    { "name": "build-planner", "group": "agents", "kind": "agent", "blurb": "Plans a big build in its own context and writes the YAML plan. It never builds." }
+  ]
+}

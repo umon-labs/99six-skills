@@ -1,0 +1,15 @@
+{
+  "name": "99six-skills",
+  "version": "0.1.0",
+  "description": "The skills and agents 99six builds software with, for Claude Code, Codex and other coding agents. Pick them from a menu.",
+  "keywords": ["claude-code", "codex", "agent-skills", "skills", "subagents", "99six"],
+  "homepage": "https://99six.dev",
+  "repository": { "type": "git", "url": "git+https://github.com/umon-labs/99six-skills.git" },
+  "license": "MIT",
+  "author": "99six (https://99six.dev)",
+  "type": "module",
+  "bin": { "99six-skills": "bin/99six-skills.mjs" },
+  "files": ["bin", "lib", "skills", "agents", "catalog.json", "assets/banner.png", ".claude-plugin"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node scripts/check.mjs && node --test test/*.test.mjs" }
+}

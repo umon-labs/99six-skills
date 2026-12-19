@@ -1,0 +1,23 @@
+{
+  "name": "99six",
+  "owner": {
+    "name": "99six",
+    "url": "https://99six.dev"
+  },
+  "description": "99six skills and agents, as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "99six-skills",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "The skills and agents 99six builds software with: honest answers, root-cause debugging, code nobody has to guess at, design that gets measured, and handoffs between sessions.",
+      "category": "engineering",
+      "keywords": [
+        "skills",
+        "agents",
+        "debugging",
+        "design"
+      ]
+    }
+  ]
+}

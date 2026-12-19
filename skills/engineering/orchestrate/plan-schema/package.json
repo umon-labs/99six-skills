@@ -1,0 +1,17 @@
+{
+  "name": "orchestrate-plan-schema",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Canonical Zod schema + validator for yaml/<build>.yaml orchestrate execution plans.",
+  "bin": {
+    "validate-plan": "./validate-plan.mjs"
+  },
+  "scripts": {
+    "validate": "node validate-plan.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.5.0",
+    "zod": "^3.23.0"
+  }
+}
