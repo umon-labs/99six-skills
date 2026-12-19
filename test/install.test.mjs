@@ -73,6 +73,13 @@ test('the command: --list names everything, --skill installs into --home, an unk
   assert.deepEqual(readdirSync(path.join(dir, '.agents/skills')), ['gqnr'], '"codex" means the shared folder Codex reads');
   assert.deepEqual(readdirSync(path.join(dir, '.hermes/skills')), ['gqnr']);
 
+  // --home ignores CLAUDE_CONFIG_DIR and HERMES_HOME, so a try never lands in the real folders (RAN 19 Dec: it did).
+  const real = home(), tryHome = home();
+  execFileSync('node', [bin, '--skill', 'gqnr', '--to', 'claude', '--to', 'hermes', '--home', tryHome], { encoding: 'utf8', env: { ...process.env, CLAUDE_CONFIG_DIR: path.join(real, 'claude'), HERMES_HOME: path.join(real, 'hermes') } });
+  assert.deepEqual(readdirSync(real), [], 'nothing written outside --home');
+  assert.ok(existsSync(path.join(tryHome, '.claude/skills/gqnr/SKILL.md')));
+  assert.ok(existsSync(path.join(tryHome, '.hermes/skills/gqnr/SKILL.md')));
+
   // No --to: every tool found on the machine. Here that is Hermes and Cursor (shared), and not Claude Code.
   const two = home();
   mkdirSync(path.join(two, '.hermes')); mkdirSync(path.join(two, '.cursor'));

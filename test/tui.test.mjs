@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadCatalog, targets } from '../lib/install.mjs';
-import { initialState, render, step, strip } from '../lib/tui.mjs';
+import { initialState, render, splitKeys, step, strip } from '../lib/tui.mjs';
 
 const catalog = loadCatalog();
 const fakeTargets = targets('/home/someone', '/home/someone/project', {}).map((t) => ({ ...t, shown: t.skills, found: true, tools: t.id === 'shared' ? ['Codex', 'Cursor', 'Gemini CLI', 'GitHub Copilot', 'OpenCode', 'Windsurf'] : undefined, preselect: t.id === 'claude' }));
@@ -75,4 +75,12 @@ test('the cursor wraps and each group remembers its own', () => {
   state = press(state, 'right', 'down', 'left');
   assert.equal(state.cursor[1], 1);
   assert.equal(state.tab, 0);
+});
+
+test('keys: escape sequences stay whole, so an arrow never reads as back + "A" (everything)', () => {
+  assert.deepEqual(splitKeys('\x1b[D\x1b[D'), ['\x1b[D', '\x1b[D'], 'two arrows in one chunk');
+  assert.deepEqual(splitKeys('\x1bOA'), ['\x1bOA'], 'arrow in application mode');
+  assert.deepEqual(splitKeys('\x1b[5~a'), ['\x1b[5~', 'a'], 'Page Up, then a');
+  assert.deepEqual(splitKeys('\x1b'), ['\x1b'], 'a lone Esc is still back');
+  assert.deepEqual(splitKeys(' \r'), [' ', '\r']);
 });

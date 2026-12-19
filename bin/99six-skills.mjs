@@ -21,7 +21,7 @@ import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { install, isInstalled, loadCatalog, ROOT, TARGET_ALIASES, targets } from '../lib/install.mjs';
-import { initialState, render, step } from '../lib/tui.mjs';
+import { initialState, render, splitKeys, step } from '../lib/tui.mjs';
 
 const args = process.argv.slice(2);
 const has = (flag) => args.includes(flag);
@@ -37,7 +37,9 @@ if (has('--version') || has('-v')) { out(JSON.parse(readFileSync(path.join(ROOT,
 const home = values('--home')[0] ? path.resolve(values('--home')[0]) : homedir();
 const catalog = loadCatalog();
 const shown = (p) => (p.startsWith(homedir()) ? `~${p.slice(homedir().length)}` : p);
-const allTargets = targets(home, process.cwd()).map((t) => ({ ...t, shown: shown(t.skills) }));
+// --home is for trying it out: then CLAUDE_CONFIG_DIR and HERMES_HOME are ignored, or the try would still write into
+// the real Claude Code or Hermes folder (RAN 19 Dec: it did).
+const allTargets = targets(home, process.cwd(), values('--home')[0] ? {} : process.env).map((t) => ({ ...t, shown: shown(t.skills) }));
 // "All" = every tool found on this machine. On a machine with none of them, the shared folder most tools read.
 const foundTargets = allTargets.some((t) => t.found) ? allTargets.filter((t) => t.found) : allTargets.filter((t) => t.id === 'shared');
 
@@ -90,7 +92,7 @@ const firstTarget = menuTargets.find((t) => t.preselect);
 const installedIds = new Set(catalog.items.filter((it) => isInstalled(it, firstTarget)).map((it) => it.id));
 let state = initialState(catalog, menuTargets, installedIds);
 
-const KEYS = { '\x1b[A': 'up', '\x1b[B': 'down', '\x1b[C': 'right', '\x1b[D': 'left', k: 'up', j: 'down', l: 'right', h: 'left', '\t': 'right',
+const KEYS = { '\x1b[A': 'up', '\x1b[B': 'down', '\x1b[C': 'right', '\x1b[D': 'left', '\x1bOA': 'up', '\x1bOB': 'down', '\x1bOC': 'right', '\x1bOD': 'left', k: 'up', j: 'down', l: 'right', h: 'left', '\t': 'right',
   ' ': 'space', '\r': 'enter', '\n': 'enter', a: 'all', A: 'everything', b: 'back', '\x1b': 'back', '\x7f': 'back', q: 'quit', '\x03': 'quit' };
 const draw = () => process.stdout.write(`\x1b[H\x1b[2J${render(state, process.stdout.columns, process.stdout.rows).join('\n')}`);
 const leave = () => { process.stdout.write('\x1b[?25h\x1b[?1049l'); process.stdin.setRawMode(false); process.stdin.pause(); };
@@ -99,9 +101,6 @@ process.stdout.write('\x1b[?1049h\x1b[?25l');   // the menu gets its own screen;
 process.stdin.setRawMode(true); process.stdin.resume(); process.stdin.setEncoding('utf8');
 process.stdout.on('resize', draw);
 draw();
-// One chunk can hold several presses (a held arrow key, fast typing), so it is split into single keys first.
-// RAN 19 Dec: two left-arrows arriving together were dropped as one unknown key.
-const splitKeys = (data) => data.match(/\x1b\[[A-D]|[\s\S]/g) ?? [];
 process.stdin.on('data', (data) => { for (const press of splitKeys(data)) onKey(press); });
 function onKey(press) {
   const key = KEYS[press];
